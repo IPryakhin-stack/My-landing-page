@@ -1,0 +1,41 @@
+<!-- @dsCard group="Foundations" name="Typography" subtitle="Unbounded display + Inter body, fluid scale" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typography</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --purple:#6B3CE8;--bg:#F4F3EF;--bg-card:#FFFFFF;--text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;
+    --fs-h1:clamp(2.25rem,4.8vw,3.75rem);
+    --fs-h2:clamp(1.875rem,4.2vw,3rem);
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px;line-height:1.6}
+  .row{padding:16px 0;border-bottom:1px solid var(--border)}
+  .row:last-child{border-bottom:0}
+  .tag{font-family:var(--ff-body);font-size:.6875rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+  .d1{font-family:var(--ff-disp);font-weight:900;font-size:var(--fs-h1);line-height:1;text-transform:uppercase;letter-spacing:-.025em}
+  .d2{font-family:var(--ff-disp);font-weight:900;font-size:var(--fs-h2);line-height:1.04;text-transform:uppercase;letter-spacing:-.02em}
+  .d3{font-family:var(--ff-disp);font-weight:900;font-size:1.4375rem;text-transform:uppercase;letter-spacing:-.01em}
+  .lead{font-size:1.0625rem;color:var(--text-muted);line-height:1.7}
+  .body{font-size:.9375rem;line-height:1.65}
+  .small{font-size:.8125rem;color:var(--text-muted)}
+  .over{font-family:var(--ff-disp);font-weight:700;font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase}
+  .v{color:var(--purple)}
+</style>
+</head>
+<body>
+  <div class="row"><div class="tag">Display 1 · Unbounded 900 · clamp(2.25rem, 4.8vw, 3.75rem)</div><div class="d1">Математика, в которой <span class="v">ты разберёшься</span></div></div>
+  <div class="row"><div class="tag">Display 2 · Unbounded 900 · clamp(1.875rem, 4.2vw, 3rem)</div><div class="d2">Баллы растут — это факт</div></div>
+  <div class="row"><div class="tag">Display 3 · Unbounded 900 · 1.4375rem</div><div class="d3">На связи между уроками</div></div>
+  <div class="row"><div class="tag">Overline · Unbounded 700 · 0.5625rem / .12em tracking</div><div class="over">Набор на 2026–2027 открыт</div></div>
+  <div class="row"><div class="tag">Lead · Inter 400 · 1.0625rem / 1.7</div><div class="lead">Готовлю к ЕГЭ и ОГЭ без зубрёжки и стресса: интерактивная доска, лайфхаки и баллы, которые растут.</div></div>
+  <div class="row"><div class="tag">Body · Inter 400 · 0.9375rem / 1.65</div><div class="body">Разбираю темы простыми словами и на примерах — без сложных формул и зубрёжки.</div></div>
+  <div class="row"><div class="tag">Small / caption · Inter 400 · 0.8125rem</div><div class="small">5,0 · 24 отзыва на Профи.ру</div></div>
+</body>
+</html>

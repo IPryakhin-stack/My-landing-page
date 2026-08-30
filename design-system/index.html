@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Математика с Ильёй</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--bg:#F4F3EF;--bg-card:#FFFFFF;
+    --text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;
+  }
+  @media(prefers-color-scheme:dark){:root{--bg:#111;--bg-card:#1C1C1C;--text:#EEECE6;--text-muted:#8A8882;--border:#2E2E2E}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:40px 24px;line-height:1.6}
+  .wrap{max-width:1140px;margin:0 auto}
+  h1{font-family:var(--ff-disp);font-weight:900;text-transform:uppercase;font-size:clamp(1.75rem,4vw,2.75rem);letter-spacing:-.025em;line-height:1}
+  .lead{color:var(--text-muted);margin:12px 0 40px;max-width:640px}
+  h2{font-family:var(--ff-disp);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;
+    color:var(--text-muted);margin:36px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  a.card{display:block;border:2px solid var(--border);border-radius:16px;padding:22px;background:var(--bg-card);
+    text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+  a.card:hover{border-color:var(--purple);transform:translateY(-2px)}
+  .card b{font-family:var(--ff-disp);font-weight:700;text-transform:uppercase;font-size:.8125rem;letter-spacing:.02em}
+  .card span{display:block;color:var(--text-muted);font-size:.8125rem;margin-top:6px}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:rgba(107,60,232,.1);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Design System</h1>
+  <p class="lead">Компоненты и токены, извлечённые из лендинга «Математика с Ильёй».
+     Значения копируются из <code>../index.html</code> дословно. Запусти <code>/design-sync</code>
+     в этой папке, чтобы синхронизировать с Claude Design.</p>
+
+  <h2>Foundations</h2>
+  <div class="grid">
+    <a class="card" href="foundations/colors.html"><b>Colour palette</b><span>Brand + light/dark theme tokens</span></a>
+    <a class="card" href="foundations/typography.html"><b>Typography</b><span>Unbounded display + Inter body, fluid scale</span></a>
+    <a class="card" href="foundations/spacing-radius.html"><b>Spacing &amp; radius</b><span>Rhythm scale, radii, layout metrics</span></a>
+  </div>
+
+  <h2>Components</h2>
+  <div class="grid">
+    <a class="card" href="components/buttons.html"><b>Buttons</b><span>Lime / outline / dark · default + CTA</span></a>
+    <a class="card" href="components/badges-tags.html"><b>Badges, tags &amp; chips</b><span>Overline, rating tag, chips, subject pills</span></a>
+    <a class="card" href="components/stat-cards.html"><b>Stat cards</b><span>Dark / lime tiles · responsive grid</span></a>
+    <a class="card" href="components/vibe-cards.html"><b>Vibe cards</b><span>Content card · photo / meme / chips slots</span></a>
+    <a class="card" href="components/format-card.html"><b>Format / pricing card</b><span>Default / lime / dark · price rail</span></a>
+    <a class="card" href="components/section-header.html"><b>Section header</b><span>H2 + sub, accent / highlight</span></a>
+    <a class="card" href="components/navbar.html"><b>Navbar</b><span>Fixed bar + mobile drawer</span></a>
+    <a class="card" href="components/score-chart.html"><b>Score chart</b><span>CSS-only bar chart, no JS</span></a>
+    <a class="card" href="components/footer.html"><b>Footer</b><span>Logo · links · copyright</span></a>
+  </div>
+</div>
+</body>
+</html>

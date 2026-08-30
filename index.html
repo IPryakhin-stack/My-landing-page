@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Математика с Ильёй</title>
+  <title>Математика с Ильёй — подготовка к ЕГЭ и ОГЭ</title>
+  <meta name="description" content="Онлайн-подготовка к ЕГЭ и ОГЭ по математике без зубрёжки и стресса: интерактивная доска, мини-группы и индивидуальные занятия. 11 лет опыта, средний балл ЕГЭ 76,8.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="Математика с Ильёй — подготовка к ЕГЭ и ОГЭ">
+  <meta property="og:description" content="Онлайн-подготовка к ЕГЭ и ОГЭ по математике без зубрёжки и стресса. 11 лет опыта, средний балл ЕГЭ 76,8.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
 
@@ -147,6 +153,7 @@
     display:none;position:fixed;top:var(--nh);left:0;right:0;
     background:var(--bg);border-bottom:1px solid var(--border);
     padding:20px 24px 28px;flex-direction:column;gap:18px;z-index:99;
+    max-height:calc(100vh - var(--nh));overflow-y:auto;
   }
   .nav__drawer.open{display:flex}
   .nav__drawer a{
@@ -679,9 +686,75 @@
     .c{padding:0 16px}
   }
 
+  /* Format card price row: the price and the button both have
+     white-space:nowrap, so side-by-side (row layout from the
+     860px breakpoint) their combined min-width blows past a
+     narrow phone and clips the button. Stack them instead. */
+  @media(max-width:560px){
+    .fc__price-col{
+      flex-direction:column;
+      align-items:stretch;
+      gap:14px;
+    }
+    .fc__price-col .btn{
+      width:100%;
+      white-space:normal;
+      text-align:center;
+    }
+  }
+
   /* Stats: single column on very small screens */
   @media(max-width:380px){
     .stats__grid{grid-template-columns:1fr}
+  }
+
+  /* Very small phones (≤360px): the display-font headlines have
+     long unbreakable words that push past the viewport (silently
+     clipped by overflow-x:hidden). Shrink them a touch, let them
+     break, and tighten the gutter. */
+  @media(max-width:360px){
+    .c{padding:0 14px}
+    .hero__h1{font-size:1.75rem;overflow-wrap:break-word}
+    .sh__h2,.cta-box__h2,.fc__ttl{overflow-wrap:break-word}
+    .hero__grid>*,.fc__inner,.fc__inner>*{min-width:0}
+  }
+
+  /* ====================================================
+     RESPONSIVE VERTICAL RHYTHM
+     Desktop uses 72px section padding; scale it down on
+     tablets and phones so there is less dead scroll.
+     ==================================================== */
+  @media(max-width:900px){
+    .vibe,.chart-sec,.why,.formats,.cta-sec{padding:56px 0}
+    .stats{padding-bottom:56px}
+    .hero{padding-top:calc(var(--nh) + 40px);padding-bottom:56px}
+    .sh{margin-bottom:36px}
+  }
+  @media(max-width:600px){
+    .vibe,.chart-sec,.why,.formats,.cta-sec{padding:44px 0}
+    .stats{padding-bottom:44px}
+    .hero{padding-top:calc(var(--nh) + 28px);padding-bottom:44px}
+    .sh{margin-bottom:28px}
+    .why__item{padding:20px 0;gap:16px}
+    .why__num{font-size:1.5rem;width:40px}
+    .cta-box{padding:44px 22px}
+  }
+
+  /* Ultra-wide screens: keep the content column from feeling
+     lost in whitespace by letting it grow a little. */
+  @media(min-width:1600px){
+    :root{--cw:1240px}
+  }
+
+  /* Coarse pointers (touch): remove the hover lift so a tap
+     doesn't leave the button stuck in its hovered state. */
+  @media(hover:none){
+    .btn:hover{transform:none;box-shadow:none}
+  }
+
+  /* Landscape phones / very short viewports: trim hero top gap. */
+  @media(max-height:520px) and (orientation:landscape){
+    .hero{padding-top:calc(var(--nh) + 20px);padding-bottom:36px}
   }
 
   /* ====================================================
@@ -884,19 +957,19 @@
         <div class="vc__title">Поддержка на <span class="v" style="color:var(--purple)">каждом шаге</span></div>
         <div class="vc__memes">
           <div class="vc__meme">
-            <img src="meme1.jpg" alt="Мем за вопрос" class="vc__meme-img"
+            <img src="meme1.jpeg" alt="Мем за вопрос" class="vc__meme-img"
                  onerror="this.style.display='none'">
             <svg class="ph-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
             <span>За вопрос</span>
           </div>
           <div class="vc__meme">
-            <img src="meme2.jpg" alt="Мем за ошибку" class="vc__meme-img"
+            <img src="meme2.jpeg" alt="Мем за ошибку" class="vc__meme-img"
                  onerror="this.style.display='none'">
             <svg class="ph-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
             <span>За ошибку</span>
           </div>
           <div class="vc__meme">
-            <img src="meme3.jpg" alt="Мем за идею" class="vc__meme-img"
+            <img src="meme3.jpeg" alt="Мем за идею" class="vc__meme-img"
                  onerror="this.style.display='none'">
             <svg class="ph-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
             <span>За идею</span>
@@ -1045,7 +1118,6 @@
             <div class="fc__subjects">
               <span class="fc__subj">ОГЭ · 9 класс</span>
               <span class="fc__subj">ЕГЭ профиль · 10–11</span>
-              <span class="fc__subj">ЕГЭ база · 10–11</span>
             </div>
           </div>
           <ul class="fc__feats">
@@ -1204,7 +1276,11 @@ function closeDrawer() {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const id = a.getAttribute('href').slice(1);
-    if (!id) return;
+    if (!id) {                       // bare "#" (logo) → scroll to top
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();

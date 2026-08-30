@@ -1,0 +1,43 @@
+<!-- @dsCard group="Components" name="Section header" subtitle="H2 + sub, with purple accent / lime highlight" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section header</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--bg:#F4F3EF;--text:#111111;--text-muted:#6B6A66;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+
+  .sh{margin-bottom:48px}
+  .sh__h2{font-family:var(--ff-disp);font-weight:900;font-size:clamp(1.875rem,4.2vw,3rem);
+    text-transform:uppercase;letter-spacing:-.02em;line-height:1.04}
+  .sh__h2 .v{color:var(--purple)}
+  .sh__h2 .hl{display:inline-block;background:var(--lime);color:var(--dark);padding:0 10px;border-radius:6px;line-height:1.2}
+  .sh__sub{font-size:.9375rem;color:var(--text-muted);margin-top:10px}
+  @media(max-width:600px){.sh{margin-bottom:28px}}
+  hr{border:0;border-top:1px solid #DDD9D0;margin:32px 0}
+</style>
+</head>
+<body>
+  <div class="sh">
+    <h2 class="sh__h2">Тот самый <span class="v">вайб урока</span></h2>
+    <p class="sh__sub">Без стресса, с мемами и понятными объяснениями</p>
+  </div>
+  <hr>
+  <div class="sh">
+    <h2 class="sh__h2">Баллы растут — <span class="hl">это факт</span></h2>
+    <p class="sh__sub">10 лет подготовки к ЕГЭ и ОГЭ, средний балл растёт каждый год</p>
+  </div>
+  <hr>
+  <div class="sh">
+    <h2 class="sh__h2">Почему со мной <span class="v">легко</span></h2>
+  </div>
+</body>
+</html>

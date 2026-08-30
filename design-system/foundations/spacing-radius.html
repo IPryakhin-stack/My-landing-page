@@ -1,0 +1,54 @@
+<!-- @dsCard group="Foundations" name="Spacing & radius" subtitle="Rhythm scale, corner radii, layout metrics" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spacing &amp; radius</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--bg:#F4F3EF;--bg-card:#FFFFFF;--text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;--r:16px;--rl:24px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+  h2{font-family:var(--ff-disp);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em;color:var(--text-muted);margin:24px 0 12px}
+  h2:first-child{margin-top:0}
+  .bar{display:flex;align-items:center;gap:14px;margin-bottom:8px;font-size:.8125rem}
+  .bar i{display:block;height:16px;background:var(--purple);border-radius:3px}
+  .bar span{color:var(--text-muted);font-family:ui-monospace,Menlo,monospace}
+  .radii{display:flex;gap:16px;flex-wrap:wrap}
+  .radii div{width:120px;height:80px;background:var(--bg-card);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--text-muted)}
+  .layout{display:flex;flex-direction:column;gap:6px;font-size:.8125rem;color:var(--text-muted);font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+  <h2>Spacing scale</h2>
+  <div class="bar"><i style="width:6px"></i><span>--sp-1 · 6px</span></div>
+  <div class="bar"><i style="width:10px"></i><span>--sp-2 · 10px</span></div>
+  <div class="bar"><i style="width:14px"></i><span>--sp-3 · 14px</span></div>
+  <div class="bar"><i style="width:18px"></i><span>--sp-4 · 18px</span></div>
+  <div class="bar"><i style="width:22px"></i><span>--sp-5 · 22px</span></div>
+  <div class="bar"><i style="width:28px"></i><span>--sp-6 · 28px</span></div>
+  <div class="bar"><i style="width:36px"></i><span>--sp-7 · 36px</span></div>
+  <div class="bar"><i style="width:48px"></i><span>--sp-8 · 48px · section header gap</span></div>
+  <div class="bar"><i style="width:72px"></i><span>--sp-9 · 72px · desktop section rhythm (→ 56 / 44 on tablet / phone)</span></div>
+
+  <h2>Corner radius</h2>
+  <div class="radii">
+    <div style="border-radius:16px">--r · 16px</div>
+    <div style="border-radius:24px">--rl · 24px</div>
+    <div style="border-radius:100px">pill · 100px</div>
+  </div>
+
+  <h2>Layout metrics</h2>
+  <div class="layout">
+    <div>--cw · 1140px — max content width (1240px ≥ 1600px viewport)</div>
+    <div>--nh · 68px — fixed nav height</div>
+    <div>Gutter — 24px (→ 16px ≤ 480px, 14px ≤ 360px)</div>
+    <div>Breakpoints — 360 · 480 · 540 · 560 · 600 · 680 · 700 · 820 · 860 · 880 · 900 · 920</div>
+  </div>
+</body>
+</html>

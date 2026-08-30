@@ -1,0 +1,79 @@
+<!-- @dsCard group="Components" name="Vibe cards" subtitle="Content card · default / lime · photo, meme-grid, chips slots" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe cards</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--bg:#F4F3EF;--bg-card:#FFFFFF;
+    --text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;--rl:24px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+
+  .vibe__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.vibe__grid{grid-template-columns:1fr}}
+
+  .vc{border-radius:var(--rl);border:2px solid var(--border);padding:28px;background:var(--bg-card)}
+  .vc--lime{background:var(--lime);border-color:transparent;color:var(--dark)}
+  .vc__title{font-family:var(--ff-disp);font-weight:900;font-size:clamp(1.0625rem,2.2vw,1.4375rem);
+    text-transform:uppercase;letter-spacing:-.01em;line-height:1.08;margin-bottom:18px}
+  .vc__title .hl2{display:inline-block;background:var(--lime);color:var(--dark);padding:2px 9px;border-radius:5px}
+  .vc--lime .vc__title .hl2{background:var(--dark);color:var(--lime)}
+  .vc__text{font-size:.9375rem;line-height:1.65;color:var(--text-muted)}
+  .vc--lime .vc__text{color:var(--dark)}
+
+  .vc__photo{width:100%;background:rgba(0,0,0,.06);border-radius:10px;border:1.5px dashed rgba(0,0,0,.18);
+    display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.35);font-size:.8125rem;
+    margin-bottom:18px;min-height:120px}
+  .vc__memes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .vc__meme{aspect-ratio:1;background:rgba(0,0,0,.06);border-radius:8px;border:1.5px dashed rgba(0,0,0,.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.625rem;
+    color:rgba(0,0,0,.35);text-align:center;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .vc__chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .vc__chip{background:rgba(0,0,0,.1);color:var(--dark);font-size:.75rem;font-weight:600;padding:5px 11px;border-radius:100px}
+</style>
+</head>
+<body>
+  <div class="vibe__grid">
+
+    <div class="vc">
+      <div class="vc__title">Всё объясню <span class="hl2">понятно</span></div>
+      <div class="vc__photo">photo slot · 4:3</div>
+      <p class="vc__text">Разбираю темы простыми словами и на примерах — без сложных формул и зубрёжки.</p>
+    </div>
+
+    <div class="vc vc--lime">
+      <div class="vc__title">Спокойная атмосфера</div>
+      <div class="vc__photo">photo slot · 4:3</div>
+      <p class="vc__text">Без давления и стресса — в такой обстановке материал усваивается заметно лучше.</p>
+    </div>
+
+    <div class="vc">
+      <div class="vc__title">Поддержка на каждом шаге</div>
+      <div class="vc__memes">
+        <div class="vc__meme">За вопрос</div>
+        <div class="vc__meme">За ошибку</div>
+        <div class="vc__meme">За идею</div>
+      </div>
+      <p class="vc__text">Отмечаю прогресс и разбираю ошибки спокойно — это точка роста, а не повод для стресса.</p>
+    </div>
+
+    <div class="vc vc--lime">
+      <div class="vc__title">На связи <span class="hl2">между уроками</span></div>
+      <div class="vc__chips">
+        <span class="vc__chip">чат в Telegram и VK</span>
+        <span class="vc__chip">разбор домашки</span>
+        <span class="vc__chip">конспекты и материалы</span>
+      </div>
+      <p class="vc__text">Отвечаю на вопросы в чате и помогаю с домашкой между занятиями.</p>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!-- @dsCard group="Components" name="Score chart" subtitle="CSS-only bar chart on lime surface, no JS" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score chart</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--bg:#F4F3EF;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;--rl:24px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);font-family:var(--ff-body);padding:32px}
+
+  .chart-box{background:var(--lime);border-radius:var(--rl);padding:36px 36px 28px;color:var(--dark)}
+  .chart-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .chart-hdr__ttl{font-family:var(--ff-disp);font-weight:900;font-size:.8125rem;letter-spacing:.09em;text-transform:uppercase}
+  .chart-hdr__badge{background:var(--dark);color:var(--lime);font-family:var(--ff-disp);font-size:.5625rem;
+    font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:8px 16px;border-radius:100px}
+  .chart-bars{display:flex;flex-direction:column;gap:8px}
+  .chart-vals,.chart-bars-inner,.chart-yrs{display:flex;gap:10px}
+  .chart-bars-inner{height:200px;align-items:flex-end}
+  .bar-val{flex:1;text-align:center;font-family:var(--ff-disp);font-weight:900;
+    font-size:clamp(.75rem,1.8vw,1.0625rem);letter-spacing:-.02em;line-height:1}
+  .bar-fill{flex:1;background:var(--purple);border-radius:6px 6px 0 0;min-height:3px}
+  .bar-yr{flex:1;text-align:center;font-family:var(--ff-disp);font-weight:700;font-size:.625rem;letter-spacing:.06em}
+
+  @media(max-width:680px){
+    .chart-hdr__badge{white-space:normal;text-align:center}
+    .chart-box{padding:28px 22px 22px;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+  <div class="chart-box">
+    <div class="chart-hdr">
+      <span class="chart-hdr__ttl">Средний балл ЕГЭ (профиль)</span>
+      <span class="chart-hdr__badge">🚀 Лучший прогресс: +53 балла за год</span>
+    </div>
+    <div class="chart-bars">
+      <div class="chart-vals">
+        <span class="bar-val">68</span><span class="bar-val">64</span><span class="bar-val">70</span>
+        <span class="bar-val">64.3</span><span class="bar-val">72.8</span><span class="bar-val">76.8</span>
+      </div>
+      <div class="chart-bars-inner">
+        <div class="bar-fill" style="height:47%"></div>
+        <div class="bar-fill" style="height:25%"></div>
+        <div class="bar-fill" style="height:58%"></div>
+        <div class="bar-fill" style="height:27%"></div>
+        <div class="bar-fill" style="height:73%"></div>
+        <div class="bar-fill" style="height:95%"></div>
+      </div>
+      <div class="chart-yrs">
+        <span class="bar-yr">2021</span><span class="bar-yr">2022</span><span class="bar-yr">2023</span>
+        <span class="bar-yr">2024</span><span class="bar-yr">2025</span><span class="bar-yr">2026</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

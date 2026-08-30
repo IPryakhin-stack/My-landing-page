@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" name="Stat cards" subtitle="Dark / lime tiles · 4-up → 2-up → 1-up grid" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stat cards</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--dark:#111111;--bg:#F4F3EF;--text:#111111;--text-muted:#6B6A66;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;--r:16px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+
+  .stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .sc{border-radius:var(--r);padding:28px 22px}
+  .sc--dark{background:var(--dark);color:#fff}
+  .sc--lime{background:var(--lime);color:var(--dark)}
+  .sc__num{font-family:var(--ff-disp);font-size:clamp(2.25rem,3.8vw,3.5rem);font-weight:900;
+    line-height:1;letter-spacing:-.035em}
+  .sc__lbl{font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;
+    opacity:.65;margin-top:10px;line-height:1.3}
+
+  @media(max-width:700px){.stats__grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:380px){.stats__grid{grid-template-columns:1fr}}
+
+  h2{font-family:var(--ff-disp);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em;color:var(--text-muted);margin-bottom:14px}
+</style>
+</head>
+<body>
+  <h2>Stats grid</h2>
+  <div class="stats__grid">
+    <div class="sc sc--dark"><div class="sc__num">96</div><div class="sc__lbl">Лучший балл ЕГЭ</div></div>
+    <div class="sc sc--lime"><div class="sc__num">76,8</div><div class="sc__lbl">Средний балл ЕГЭ 2026</div></div>
+    <div class="sc sc--lime"><div class="sc__num">11&nbsp;лет</div><div class="sc__lbl">Опыта — с 2015 года</div></div>
+    <div class="sc sc--dark"><div class="sc__num">5,0</div><div class="sc__lbl">Оценка на Профи.ру</div></div>
+  </div>
+</body>
+</html>

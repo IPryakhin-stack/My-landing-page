@@ -1,0 +1,69 @@
+/* ============================================================
+   МАТЕМАТИКА С ИЛЬЁЙ — DESIGN TOKENS
+   Extracted from the production landing page (index.html).
+   These are the single source of truth for the design system.
+   ============================================================ */
+
+:root {
+  /* ---- Brand colours ---- */
+  --lime:       #C5EE30;               /* primary accent / CTA */
+  --lime-glow:  rgba(197, 238, 48, .35);
+  --purple:     #6B3CE8;               /* secondary accent / highlights */
+  --dark:       #111111;               /* near-black surfaces + ink */
+  --dark-card:  #191919;               /* raised dark surface */
+
+  /* ---- Light theme (default) ---- */
+  --bg:         #F4F3EF;
+  --bg-card:    #FFFFFF;
+  --text:       #111111;
+  --text-muted: #6B6A66;
+  --border:     #DDD9D0;
+  --star:       #F5A623;
+
+  /* ---- Type families ---- */
+  --ff-disp: 'Unbounded', sans-serif;  /* display: 700 / 900, UPPERCASE */
+  --ff-body: 'Inter', sans-serif;      /* body: 400 / 500 / 600 / 700 */
+
+  /* ---- Radius ---- */
+  --r:   16px;   /* cards, stat tiles */
+  --rl:  24px;   /* large cards, hero / format cards */
+  --r-pill: 100px;
+
+  /* ---- Layout ---- */
+  --cw:  1140px; /* max content width */
+  --nh:  68px;   /* fixed nav height */
+
+  /* ---- Spacing scale (px) ---- */
+  --sp-1: 6px;
+  --sp-2: 10px;
+  --sp-3: 14px;
+  --sp-4: 18px;
+  --sp-5: 22px;
+  --sp-6: 28px;
+  --sp-7: 36px;
+  --sp-8: 48px;
+  --sp-9: 72px;   /* desktop section rhythm */
+
+  /* ---- Fluid display sizes (as used on the page) ---- */
+  --fs-h1:  clamp(2.25rem, 4.8vw, 3.75rem);
+  --fs-h2:  clamp(1.875rem, 4.2vw, 3rem);
+  --fs-stat: clamp(2.25rem, 3.8vw, 3.5rem);
+}
+
+/* ---- Dark theme ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:         #111111;
+    --bg-card:    #1C1C1C;
+    --text:       #EEECE6;
+    --text-muted: #8A8882;
+    --border:     #2E2E2E;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:         #111111;
+  --bg-card:    #1C1C1C;
+  --text:       #EEECE6;
+  --text-muted: #8A8882;
+  --border:     #2E2E2E;
+}

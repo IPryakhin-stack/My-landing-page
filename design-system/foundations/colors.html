@@ -1,0 +1,63 @@
+<!-- @dsCard group="Foundations" name="Colour palette" subtitle="Brand + light/dark theme tokens" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour palette</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--dark-card:#191919;
+    --bg:#F4F3EF;--bg-card:#FFFFFF;--text:#111111;--text-muted:#6B6A66;
+    --border:#DDD9D0;--star:#F5A623;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+  h1{font-family:var(--ff-disp);font-weight:900;text-transform:uppercase;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}
+  .sub{color:var(--text-muted);font-size:.875rem;margin-bottom:28px}
+  h2{font-family:var(--ff-disp);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em;color:var(--text-muted);margin:26px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .sw{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-card)}
+  .sw__chip{height:76px}
+  .sw__meta{padding:10px 12px;font-size:.8125rem;line-height:1.5}
+  .sw__name{font-weight:600}
+  .sw__val{color:var(--text-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;text-transform:uppercase}
+  .pair{display:flex;gap:8px}
+  .pair .sw{flex:1}
+</style>
+</head>
+<body>
+  <h1>Colour palette</h1>
+  <div class="sub">Semantic tokens from <code>tokens.css</code>. Lime is the primary CTA colour; purple carries highlights and links.</div>
+
+  <h2>Brand</h2>
+  <div class="grid">
+    <div class="sw"><div class="sw__chip" style="background:#C5EE30"></div><div class="sw__meta"><div class="sw__name">Lime</div><div class="sw__val">--lime · #C5EE30</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#6B3CE8"></div><div class="sw__meta"><div class="sw__name">Purple</div><div class="sw__val">--purple · #6B3CE8</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#111111"></div><div class="sw__meta"><div class="sw__name">Dark</div><div class="sw__val">--dark · #111111</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#191919"></div><div class="sw__meta"><div class="sw__name">Dark card</div><div class="sw__val">--dark-card · #191919</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#F5A623"></div><div class="sw__meta"><div class="sw__name">Star</div><div class="sw__val">--star · #F5A623</div></div></div>
+  </div>
+
+  <h2>Light theme (default)</h2>
+  <div class="grid">
+    <div class="sw"><div class="sw__chip" style="background:#F4F3EF"></div><div class="sw__meta"><div class="sw__name">Background</div><div class="sw__val">--bg · #F4F3EF</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#FFFFFF"></div><div class="sw__meta"><div class="sw__name">Card</div><div class="sw__val">--bg-card · #FFFFFF</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#111111"></div><div class="sw__meta"><div class="sw__name">Text</div><div class="sw__val">--text · #111111</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#6B6A66"></div><div class="sw__meta"><div class="sw__name">Text muted</div><div class="sw__val">--text-muted · #6B6A66</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#DDD9D0"></div><div class="sw__meta"><div class="sw__name">Border</div><div class="sw__val">--border · #DDD9D0</div></div></div>
+  </div>
+
+  <h2>Dark theme (prefers-color-scheme / [data-theme="dark"])</h2>
+  <div class="grid">
+    <div class="sw"><div class="sw__chip" style="background:#111111"></div><div class="sw__meta"><div class="sw__name">Background</div><div class="sw__val">--bg · #111111</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#1C1C1C"></div><div class="sw__meta"><div class="sw__name">Card</div><div class="sw__val">--bg-card · #1C1C1C</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#EEECE6"></div><div class="sw__meta"><div class="sw__name">Text</div><div class="sw__val">--text · #EEECE6</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#8A8882"></div><div class="sw__meta"><div class="sw__name">Text muted</div><div class="sw__val">--text-muted · #8A8882</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#2E2E2E"></div><div class="sw__meta"><div class="sw__name">Border</div><div class="sw__val">--border · #2E2E2E</div></div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!-- @dsCard group="Components" name="Format / pricing card" subtitle="Default / lime / dark · 3-col → stacked, price+CTA rail" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Format / pricing card</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--lime-glow:rgba(197,238,48,.35);--purple:#6B3CE8;--dark:#111111;--dark-card:#191919;
+    --bg:#F4F3EF;--bg-card:#FFFFFF;--text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;--rl:24px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+
+  .fmt-list{display:flex;flex-direction:column;gap:14px}
+  .fc{border-radius:var(--rl);padding:36px 40px;border:2px solid var(--border);background:var(--bg-card)}
+  .fc--lime{background:var(--lime);border-color:transparent;color:var(--dark)}
+  .fc--dark{background:var(--dark-card);border-color:transparent;color:#fff}
+  .fc__inner{display:grid;grid-template-columns:1fr minmax(200px,260px) auto;gap:36px;align-items:start}
+  .fc__ttl{font-family:var(--ff-disp);font-weight:900;font-size:clamp(1.5rem,3vw,2.125rem);
+    text-transform:uppercase;letter-spacing:-.02em;line-height:1.04;margin-bottom:12px}
+  .fc__desc{font-size:.9375rem;line-height:1.65;max-width:400px;margin-bottom:14px;opacity:.82}
+  .fc__tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .fct{display:inline-block;border-radius:100px;font-size:.5625rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;padding:5px 12px;border:1.5px solid}
+  .fc--lime .fct{border-color:var(--dark);color:var(--dark)}
+  .fc--lime .fct--filled{background:var(--dark);color:var(--lime);border-color:var(--dark)}
+  .fc .fct{border-color:var(--border);color:var(--text-muted)}
+  .fc .fct--purple{background:var(--purple);color:#fff;border-color:transparent}
+  .fc--dark .fct{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.65)}
+  .fc__subj-lbl{font-size:.5625rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-bottom:5px}
+  .fc__subjects{display:flex;gap:6px;flex-wrap:wrap}
+  .fc__subj{border:1.5px solid;border-radius:100px;font-size:.75rem;font-weight:500;padding:4px 11px}
+  .fc--lime .fc__subj{border-color:var(--dark);color:var(--dark)}
+  .fc .fc__subj{border-color:var(--border);color:var(--text-muted)}
+  .fc--dark .fc__subj{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.65)}
+  .fc__feats{display:flex;flex-direction:column;gap:10px;list-style:none;padding:0}
+  .fc__feat{display:flex;align-items:flex-start;gap:9px;font-size:.9375rem;line-height:1.5}
+  .fc__chk{flex-shrink:0;font-weight:700;margin-top:1px}
+  .fc--lime .fc__chk{color:var(--dark)}
+  .fc .fc__chk{color:var(--purple)}
+  .fc--dark .fc__chk{color:var(--lime)}
+  .fc__price-col{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .fc__price{font-family:var(--ff-disp);font-weight:900;font-size:clamp(1.75rem,3vw,2.375rem);
+    letter-spacing:-.03em;line-height:1;white-space:nowrap}
+  .fc__price-sub{font-size:.75rem;opacity:.55;margin-top:-6px;white-space:nowrap}
+  .fc__soon{font-family:var(--ff-disp);font-weight:900;font-size:1.75rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--lime);line-height:1}
+  .fc__soon-sub{font-size:.6875rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-disp);
+    font-weight:700;font-size:.6875rem;letter-spacing:.09em;text-transform:uppercase;padding:14px 28px;
+    border-radius:100px;white-space:nowrap;text-decoration:none;cursor:pointer;border:none}
+  .btn--lime{background:var(--lime);color:var(--dark)}
+  .btn--dark{background:var(--dark);color:#fff}
+
+  @media(max-width:860px){
+    .fc__inner{grid-template-columns:1fr;gap:20px}
+    .fc{padding:28px}
+    .fc__price-col{flex-direction:row;justify-content:space-between}
+  }
+  @media(max-width:560px){
+    .fc__price-col{flex-direction:column;align-items:stretch;gap:14px}
+    .fc__price-col .btn{width:100%;white-space:normal;text-align:center}
+  }
+  @media(max-width:480px){.fc{padding:24px 20px}}
+</style>
+</head>
+<body>
+  <div class="fmt-list">
+
+    <div class="fc fc--lime">
+      <div class="fc__inner">
+        <div>
+          <div class="fc__ttl">Мини-группы</div>
+          <p class="fc__desc">Интерактивные мини-группы (2–6 человек) — основной и самый эффективный формат. Живая работа на платформе, у каждого ученика цифровой лист.</p>
+          <div class="fc__tags"><span class="fct fct--filled">Online</span><span class="fct fct--filled">Идёт набор</span></div>
+          <div class="fc__subj-lbl">Подготовка</div>
+          <div class="fc__subjects"><span class="fc__subj">ОГЭ · 9 класс</span><span class="fc__subj">ЕГЭ профиль · 10–11</span></div>
+        </div>
+        <ul class="fc__feats">
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>Интерактивная доска — вижу каждую строчку</span></li>
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>2 занятия в неделю по 90 минут</span></li>
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>12 часов математики в месяц</span></li>
+        </ul>
+        <div class="fc__price-col">
+          <div><div class="fc__price">12 000 ₽</div><div class="fc__price-sub">в месяц</div></div>
+          <a class="btn btn--dark" href="#">Записаться</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc">
+      <div class="fc__inner">
+        <div>
+          <div class="fc__ttl">Индивидуально · VIP</div>
+          <p class="fc__desc">Исключительно персональный разбор в своём темпе. Количество мест жёстко ограничено.</p>
+          <div class="fc__tags"><span class="fct">Online</span><span class="fct fct--purple">Места ограничены</span></div>
+          <div class="fc__subj-lbl">Подготовка</div>
+          <div class="fc__subjects"><span class="fc__subj">ОГЭ</span><span class="fc__subj">ЕГЭ профиль</span><span class="fc__subj">Геометрия</span></div>
+        </div>
+        <ul class="fc__feats">
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>Полностью под цель и уровень ученика</span></li>
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>Интерактивная доска + камера</span></li>
+        </ul>
+        <div class="fc__price-col">
+          <div><div class="fc__price">3 000 ₽</div><div class="fc__price-sub">за 60 минут</div></div>
+          <a class="btn btn--lime" href="#">Записаться</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc fc--dark">
+      <div class="fc__inner">
+        <div>
+          <div class="fc__ttl">Интенсив к экзамену</div>
+          <p class="fc__desc">Групповой курс-спринт перед ЕГЭ и ОГЭ. Запуск планируется отдельным блоком.</p>
+          <div class="fc__tags"><span class="fct" style="background:var(--lime);color:var(--dark);border-color:transparent">Скоро</span></div>
+          <div class="fc__subj-lbl">Подготовка</div>
+          <div class="fc__subjects"><span class="fc__subj">ЕГЭ профиль</span><span class="fc__subj">ОГЭ</span></div>
+        </div>
+        <ul class="fc__feats">
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>Разбор реальных вариантов</span></li>
+          <li class="fc__feat"><span class="fc__chk">✓</span><span>Лайфхаки и тайминг на экзамене</span></li>
+        </ul>
+        <div class="fc__price-col">
+          <div><div class="fc__soon">Скоро</div><div class="fc__soon-sub">Открываем набор</div></div>
+          <a class="btn btn--lime" href="#">Уведомить</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

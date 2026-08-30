@@ -1,0 +1,73 @@
+<!-- @dsCard group="Components" name="Navbar" subtitle="Fixed bar · links + CTA (desktop) / burger (≤820px)" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navbar</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--bg:#F4F3EF;--text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;--nh:68px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:0}
+  .wrap{padding:0 24px}
+
+  .nav{position:static;height:var(--nh);background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,.06)}
+  .nav__i{display:flex;align-items:center;height:100%;gap:8px}
+  .nav__logo{font-family:var(--ff-disp);font-weight:900;font-size:.9375rem;text-transform:uppercase;
+    letter-spacing:-.02em;color:var(--text);flex-shrink:0;margin-right:12px;text-decoration:none}
+  .nav__logo em{font-style:normal;font-weight:400;font-family:var(--ff-body);text-transform:none;
+    color:var(--text-muted);font-size:.875rem;letter-spacing:0}
+  .nav__links{display:flex;gap:24px;margin:0 auto;list-style:none;padding:0}
+  .nav__links a{font-family:var(--ff-disp);font-size:.5625rem;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--text);opacity:.65;text-decoration:none}
+  .nav__tg-link{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.8125rem;margin-right:8px;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-disp);font-weight:700;
+    font-size:.6875rem;letter-spacing:.09em;text-transform:uppercase;padding:14px 28px;border-radius:100px;
+    white-space:nowrap;text-decoration:none;background:var(--dark);color:#fff}
+  .nav__burger{display:none;flex-direction:column;justify-content:center;gap:5px;padding:6px;margin-left:auto;background:none;border:none}
+  .nav__burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+  @media(max-width:820px){
+    .nav__links,.nav__tg-link,.nav__cta{display:none}
+    .nav__burger{display:flex}
+  }
+
+  /* open mobile drawer (shown statically here for reference) */
+  .nav__drawer{display:flex;flex-direction:column;gap:18px;background:var(--bg);
+    border-bottom:1px solid var(--border);padding:20px 24px 28px}
+  .nav__drawer a{font-family:var(--ff-disp);font-size:.75rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--text);text-decoration:none}
+  .nav__drawer .btn{align-self:flex-start;margin-top:4px;background:var(--lime);color:#000}
+  .lbl{font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding:20px 24px 8px}
+</style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav__i">
+    <a href="#" class="nav__logo">математика <em>с Ильёй</em></a>
+    <ul class="nav__links">
+      <li><a href="#">Вайб</a></li>
+      <li><a href="#">Результаты</a></li>
+      <li><a href="#">Почему я</a></li>
+      <li><a href="#">Форматы и цены</a></li>
+    </ul>
+    <a class="nav__tg-link" href="#">✈ Канал</a>
+    <a class="btn nav__cta" href="#">Записаться</a>
+    <button class="nav__burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div></nav>
+
+  <div class="lbl">Mobile drawer (open state)</div>
+  <div class="nav__drawer">
+    <a href="#">Вайб</a>
+    <a href="#">Результаты</a>
+    <a href="#">Почему я</a>
+    <a href="#">Форматы и цены</a>
+    <a href="#">✈ Telegram-канал</a>
+    <a class="btn" href="#">Записаться</a>
+  </div>
+</body>
+</html>

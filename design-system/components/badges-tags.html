@@ -1,0 +1,91 @@
+<!-- @dsCard group="Components" name="Badges, tags & chips" subtitle="Overline badge, rating tag, chips, subject pills, highlight" -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badges, tags &amp; chips</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --lime:#C5EE30;--purple:#6B3CE8;--dark:#111111;--bg:#F4F3EF;--bg-card:#FFFFFF;
+    --text:#111111;--text-muted:#6B6A66;--border:#DDD9D0;--star:#F5A623;
+    --ff-disp:'Unbounded',sans-serif;--ff-body:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--ff-body);padding:32px}
+  h2{font-family:var(--ff-disp);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em;color:var(--text-muted);margin:26px 0 12px}
+  h2:first-child{margin-top:0}
+  .set{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* hero__badge — lime overline pill */
+  .hero__badge{display:inline-flex;align-items:center;background:var(--lime);color:var(--dark);
+    font-family:var(--ff-disp);font-size:.5625rem;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;padding:8px 16px;border-radius:100px}
+
+  /* hero__tag — bordered info pill */
+  .hero__tag{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--border);
+    color:var(--text-muted);font-size:.8125rem;font-weight:500;padding:6px 14px;border-radius:100px;background:var(--bg-card)}
+  .hero__star{color:var(--star)}
+
+  /* vc__chip — solid dark chip (on lime card) */
+  .vc--lime{background:var(--lime);padding:18px;border-radius:16px;display:inline-block}
+  .vc__chip{background:rgba(0,0,0,.1);color:var(--dark);font-size:.75rem;font-weight:600;
+    padding:5px 11px;border-radius:100px}
+
+  /* fct — uppercase status tag */
+  .fct{display:inline-block;border-radius:100px;font-size:.5625rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;padding:5px 12px;border:1.5px solid var(--border);color:var(--text-muted)}
+  .fct--purple{background:var(--purple);color:#fff;border-color:transparent}
+  .fct--filled{background:var(--dark);color:var(--lime);border-color:var(--dark)}
+
+  /* fc__subj — subject pill */
+  .fc__subj{border:1.5px solid var(--border);border-radius:100px;font-size:.75rem;font-weight:500;
+    padding:4px 11px;color:var(--text-muted);display:inline-block}
+
+  /* highlight box inside headings */
+  .hl{display:inline-block;background:var(--lime);color:var(--dark);padding:0 10px;border-radius:6px;
+    font-family:var(--ff-disp);font-weight:900;text-transform:uppercase}
+  .hl2{display:inline-block;background:var(--lime);color:var(--dark);padding:2px 9px;border-radius:5px;
+    font-family:var(--ff-disp);font-weight:900;text-transform:uppercase}
+</style>
+</head>
+<body>
+  <h2>Overline badge — .hero__badge</h2>
+  <div class="set"><span class="hero__badge">Набор на 2026–2027 открыт</span></div>
+
+  <h2>Info / rating tag — .hero__tag</h2>
+  <div class="set">
+    <span class="hero__tag"><span class="hero__star">★</span> 5,0 на Профи.ру · 24 отзыва</span>
+    <span class="hero__tag">11 лет опыта</span>
+    <span class="hero__tag">Онлайн</span>
+  </div>
+
+  <h2>Chips — .vc__chip (on lime surface)</h2>
+  <div class="vc--lime"><div class="set">
+    <span class="vc__chip">чат в Telegram и VK</span>
+    <span class="vc__chip">разбор домашки</span>
+    <span class="vc__chip">конспекты и материалы</span>
+  </div></div>
+
+  <h2>Status tags — .fct</h2>
+  <div class="set">
+    <span class="fct">Online</span>
+    <span class="fct fct--purple">Места ограничены</span>
+    <span class="fct fct--filled">Идёт набор</span>
+  </div>
+
+  <h2>Subject pills — .fc__subj</h2>
+  <div class="set">
+    <span class="fc__subj">ОГЭ · 9 класс</span>
+    <span class="fc__subj">ЕГЭ профиль · 10–11</span>
+    <span class="fc__subj">Геометрия</span>
+  </div>
+
+  <h2>Heading highlight — .hl / .hl2</h2>
+  <div class="set" style="font-family:var(--ff-disp);font-weight:900;font-size:1.5rem;text-transform:uppercase">
+    Баллы растут — <span class="hl">это факт</span>
+  </div>
+</body>
+</html>
